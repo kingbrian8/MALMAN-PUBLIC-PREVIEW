@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MALMAN | Modern Fashion Redefined</title>
+<!-- Modern Typography: Google Fonts -->
+
+
+
+
+<style>:root {
+  /* Colors */
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #1A1A1A;
+  --text-main: #FFFFFF;
+  --text-muted: #A3A3A3;
+  --accent-purple: #A855F7;
+  --accent-blue: #00E5FF;
+  
+  /* Layout constraints */
+  --max-width: 1400px;
+  --container-padding: 2rem;
+  
+  /* Typography */
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Dynamic Ambient Glows */
+body::before {
+  content: '';
+  position: fixed;
+  top: -10vh;
+  left: -20vw;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+  border-radius: 50%;
+  z-index: -3;
+  animation: floatOrb 15s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -20vh;
+  right: -10vw;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
+  border-radius: 50%;
+  z-index: -3;
+  animation: floatOrb2 20s infinite alternate-reverse ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, 5vh) scale(1.1); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-5vw, -5vh) scale(1.2); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Typography styles */
+.text-gradient {
+  background: linear-gradient(135deg, #fff, var(--text-muted));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: rgba(168, 85, 247, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--text-main);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.7), inset 0 0 15px rgba(168, 85, 247, 0.4);
+  background-color: rgba(168, 85, 247, 0.2);
+  border-color: var(--accent-purple);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: var(--bg-primary);
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  color: #fff;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Header & Nav */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 0;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.nav-links a:hover {
+  color: var(--accent-blue);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+}
+
+.header-icons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header-icons span {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.header-icons span:hover {
+  color: var(--accent-purple);
+}
+
+/* Custom Hamburger Icon for Mobile */
+.mobile-menu-btn {
+  display: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, var(--bg-primary) 100%);
+  z-index: -1;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 5rem;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+/* Sections Base */
+.section {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+}
+
+/* Featured Collections Grid */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.collection-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background-color: rgba(26, 26, 26, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.5s ease;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.collection-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+  opacity: 0.8;
+}
+
+.collection-card:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+.collection-card:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.collection-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 2rem 2rem;
+  background: linear-gradient(0deg, var(--bg-primary) 0%, rgba(10,10,10,0.8) 40%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.collection-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Product Cards */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.product-card {
+  background: rgba(26, 26, 26, 0.3);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(168, 85, 247, 0.2);
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.1);
+}
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-image-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.03);
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-purple);
+  color: var(--accent-purple);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Lifestyle Banner */
+.lifestyle-banner {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 4rem;
+}
+
+.lifestyle-banner img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.5;
+}
+
+.lifestyle-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 20%, var(--bg-primary) 100%);
+  z-index: -1;
+}
+
+.banner-content {
+  text-align: center;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.banner-content h2 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+}
+
+/* Email Capture / Footer */
+.newsletter-section {
+  background: linear-gradient(to bottom, transparent, rgba(26,26,26,0.6));
+  backdrop-filter: blur(10px);
+  padding: 8rem 0;
+  text-align: center;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.02);
+}
+
+.newsletter-box {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter-box h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.newsletter-box p {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 1rem;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-main);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  transition: border-color 0.3s ease;
+}
+
+.newsletter-form input:focus {
+  outline: none;
+  border-color: var(--accent-purple);
+}
+
+/* Footer */
+footer {
+  background: var(--bg-primary);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.footer-col h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-col ul li a:hover {
+  color: var(--text-main);
+}
+
+.footer-bottom {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 2rem;
+}
+
+/* Smooth Fade In Animation Classes */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Mobile menu handles this */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .nav-links.active {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+    letter-spacing: 4px;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+  
+  .newsletter-form {
+    flex-direction: column;
+  }
+  
+  .banner-content h2 {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+}
+
+.fade-in{opacity:1;transform:none} .demo-notice{position:relative;z-index:5;margin-top:78px;padding:10px 16px;background:#28183b;text-align:center;color:#fff;font-size:14px}.demo-notice strong{color:#dbaaff}.hero{height:calc(100vh - 115px)} .demo-product{padding:6rem 0;background:#141414}.demo-product-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.demo-product img{width:100%;max-height:650px;object-fit:cover}.demo-product h2{font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 1rem}.demo-product p{color:#ccc;margin:1rem 0}.demo-colours{display:flex;gap:.6rem;flex-wrap:wrap}.demo-colours button{padding:.7rem 1rem;color:white;background:#222;border:1px solid #aaa;cursor:pointer}.demo-colours button[aria-pressed=true]{border-color:#a855f7;background:#4a275f}.collection-card{cursor:default}.header-icons{font-size:.8rem;color:#ddd}.footer-content{margin-bottom:2rem}@media(max-width:768px){.demo-product-layout{grid-template-columns:1fr}.demo-notice{margin-top:75px}.hero-title{font-size:3rem}}</style></head>
+<body id="top">
+<!-- Header -->
+<header class="header">
+<div class="container">
+<a class="logo" href="#top">MALMAN</a>
+<nav>
+<button aria-label="Toggle menu" class="mobile-menu-btn">☰</button>
+<div class="nav-links">
+<a href="#top">Shop</a>
+<a href="#collections">Collections</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+<div class="header-icons">DESIGN PREVIEW</div>
+</div>
+</header><div class="demo-notice"><strong>Portfolio demo:</strong> sample products and prices. Orders, payments and subscriptions are not available.</div>
+<!-- SECTION 1: Hero (First Impression) -->
+<section class="hero">
+<img alt="Model wearing MALMAN hoodie" class="hero-bg" src="hero_bg_1776868830345.png"/>
+<div class="hero-overlay"></div>
+<div class="container hero-content fade-in">
+<h1 class="hero-title">MALMAN</h1>
+<p class="hero-subtitle">Modern Fashion Redefined</p>
+<a class="btn btn-primary" href="#shop">SHOP NOW</a>
+</div>
+</section>
+<!-- SECTION 2: Featured Collections -->
+<section class="section" id="collections">
+<div class="container">
+<div class="section-header fade-in">
+<h2 class="section-title">Collections</h2>
+<p class="text-gradient">Built for presence.</p>
+</div>
+<div class="collection-grid fade-in">
+<div class="collection-card">
+<img alt="Hoodies Collection" src="hoodie_plum_1776868854840.png"/>
+<div class="collection-content">
+<span class="collection-name">Hoodies</span>
+<span class="text-muted">Concept collection</span>
+</div>
+</div>
+<div class="collection-card">
+<img alt="Tees Collection" src="hoodie_storm_1776868911599.png"/>
+<div class="collection-content">
+<span class="collection-name">Tees</span>
+<span class="text-muted">Concept collection</span>
+</div>
+</div>
+<div class="collection-card">
+<img alt="Sets Collection" src="hoodie_smoke_1776869027278.png"/>
+<div class="collection-content">
+<span class="collection-name">Sets</span>
+<span class="text-muted">Concept collection</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Best Sellers -->
+<section class="section" id="shop" style="background-color: var(--bg-secondary);">
+<div class="container">
+<div class="section-header fade-in">
+<h2 class="section-title">Best Sellers</h2>
+</div>
+<div class="products-grid fade-in">
+<!-- Product 1 -->
+<a class="product-card" data-colour="plum" href="#product-detail">
+<div class="product-image-wrap">
+<span class="product-badge">Limited Drop</span>
+<img alt="Premium Heavyweight Hoodie - Plum" src="hoodie_plum_1776868854840.png"/>
+</div>
+<div class="product-info">
+<h3 class="product-name">Heavyweight Hoodie - Plum</h3>
+<p class="product-price text-muted">Example price: ZAR 1,299</p>
+</div>
+</a>
+<!-- Product 2 -->
+<a class="product-card" data-colour="storm" href="#product-detail">
+<div class="product-image-wrap">
+<img alt="Premium Heavyweight Hoodie - Storm" src="hoodie_storm_1776868911599.png"/>
+</div>
+<div class="product-info">
+<h3 class="product-name">Heavyweight Hoodie - Storm</h3>
+<p class="product-price text-muted">Example price: ZAR 1,299</p>
+</div>
+</a>
+<!-- Product 3 -->
+<a class="product-card" data-colour="smoke" href="#product-detail">
+<div class="product-image-wrap">
+<img alt="Premium Heavyweight Hoodie - Smoke" src="hoodie_smoke_1776869027278.png"/>
+</div>
+<div class="product-info">
+<h3 class="product-name">Heavyweight Hoodie - Smoke</h3>
+<p class="product-price text-muted">Example price: ZAR 1,299</p>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Lifestyle Banner -->
+<section class="lifestyle-banner fade-in" id="about">
+<img alt="MALMAN Lifestyle" src="lifestyle_banner_1776869114501.png"/>
+<div class="banner-content">
+<h2>Built for presence.<br/>Designed for impact.</h2>
+</div>
+</section>
+<!-- SECTION 5: Social Proof (Reviews) -->
+
+<!-- SECTION 6: Email Capture -->
+
+<!-- Footer -->
+<section class="demo-product" id="product-detail"><div class="container demo-product-layout"><img alt="Plum heavyweight hoodie concept" id="product-image" src="hoodie_plum_1776868854840.png"/><div><p>STOREFRONT DESIGN CONCEPT</p><h2 id="product-title">Heavyweight Hoodie - Plum</h2><p>Example price: ZAR 1,299</p><p>Explore the product design in three colours.</p><div aria-label="Hoodie colour" class="demo-colours" role="group"><button aria-pressed="true" data-choice="plum" type="button">Plum</button><button aria-pressed="false" data-choice="storm" type="button">Storm</button><button aria-pressed="false" data-choice="smoke" type="button">Smoke</button></div><p>This is a portfolio demo. Orders and payments are not available.</p><a class="btn btn-primary" href="#shop">Back to products</a></div></div></section><footer id="contact"><div class="container"><div class="footer-content"><div class="footer-col"><h4>MALMAN</h4><p class="text-muted">Identity. Confidence. Presence.</p></div><div class="footer-col"><h4>Portfolio preview</h4><p class="text-muted">A storefront design concept. Orders, checkout, payments and subscriptions are not active.</p></div></div></div></footer>
+<!-- Scripts -->
+
+<script>document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.mobile-menu-btn'),n=document.querySelector('.nav-links');b.addEventListener('click',()=>{n.classList.toggle('active');b.textContent=n.classList.contains('active')?'✕':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('active');b.textContent='☰'}));const data={plum:['Plum','hoodie_plum_1776868854840.png'],storm:['Storm','hoodie_storm_1776868911599.png'],smoke:['Smoke','hoodie_smoke_1776869027278.png']};function choose(c){const [name,img]=data[c];document.getElementById('product-image').src=img;document.getElementById('product-image').alt=name+' heavyweight hoodie concept';document.getElementById('product-title').textContent='Heavyweight Hoodie - '+name;document.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.choice===c)))}document.querySelectorAll('[data-colour]').forEach(x=>x.addEventListener('click',()=>choose(x.dataset.colour)));document.querySelectorAll('[data-choice]').forEach(x=>x.addEventListener('click',()=>choose(x.dataset.choice)));});</script></body>
+</html>
